@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>Коммерческое предложение для сети «МаМа МИА» — Учёт без бумажек (Шеф → ИИ → 1С)</title>
+<style>
+  :root {
+    --background: #F2F1EC;
+    --foreground: #1C1B18;
+    --card: #FFFFFF;
+    --card-foreground: #1C1B18;
+    --muted: #E8E6DF;
+    --muted-foreground: #646159;
+    --border: rgba(28, 27, 24, 0.10);
+    --primary: #1C1B18;
+    --primary-foreground: #F7F6F2;
+    --dark-surface: #22211E;
+    --dark-foreground: #F7F6F2;
+    --dark-muted: #B6B3AA;
+    --accent: #C8E84B;
+    --accent-foreground: #1C1B18;
+    --accent-soft: #EEF7CB;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Golos Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--background);
+    color: var(--foreground);
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 20px 96px;
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--foreground);
+    letter-spacing: -0.01em;
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .meta-pills {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
+  }
+  .section-head {
+    margin-bottom: 28px;
+    max-width: 720px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  h2 {
+    font-size: clamp(24px, 3.2vw, 34px);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .lead {
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    max-width: 720px;
+  }
+
+  /* Hero */
+  .hero-client-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .metric-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+  }
+  .metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .metric-label {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    line-height: 1.35;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .card-index {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card-body {
+    font-size: 15px;
+    color: var(--muted-foreground);
+    line-height: 1.55;
+  }
+
+  /* Pains */
+  .pains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .pain-quote {
+    margin-top: 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--foreground);
+    font-size: 14px;
+    color: var(--foreground);
+    font-style: italic;
+  }
+  .pain-impact {
+    margin-top: 14px;
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .option-card {
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  .option-card:hover {
+    border-color: rgba(28, 27, 24, 0.35);
+    transform: translateY(-1px);
+  }
+  .option-card.is-selected {
+    border: 2px solid var(--primary);
+    box-shadow: 0 12px 32px rgba(28, 27, 24, 0.08);
+  }
+  .option-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .option-duration {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .option-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-accent {
+    background: var(--accent-soft);
+    color: var(--accent-foreground);
+  }
+  .option-price {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .option-subprice {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+  .option-note {
+    font-size: 14px;
+    color: var(--muted-foreground);
+    margin-bottom: 16px;
+  }
+  .deliverables {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex: 1;
+  }
+  .deliverables li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .check-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--foreground);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .option-select-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+  .option-card.is-selected .option-select-hint {
+    color: var(--foreground);
+  }
+  .select-radio {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 2px solid var(--muted-foreground);
+    display: inline-block;
+    position: relative;
+  }
+  .option-card.is-selected .select-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: inset 0 0 0 3px var(--card);
+  }
+
+  /* Calculator */
+  .calc-shell {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) {
+    .calc-shell { grid-template-columns: 1fr; }
+  }
+  .calc-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .calc-field-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .calc-field label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .calc-output {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+    height: 6px;
+  }
+  .field-help {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    margin-top: 4px;
+  }
+  .calc-result {
+    background: var(--dark-surface);
+    color: var(--dark-foreground);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .calc-selected-name {
+    font-size: 13px;
+    color: var(--dark-muted);
+    margin-bottom: 6px;
+  }
+  .calc-big-kpi {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .calc-big-label {
+    font-size: 14px;
+    color: var(--dark-muted);
+    margin-top: 6px;
+  }
+  .calc-subgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .calc-sub-val {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .calc-sub-lbl {
+    font-size: 12px;
+    color: var(--dark-muted);
+    margin-top: 2px;
+  }
+
+  /* Roadmap */
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .roadmap-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .roadmap-step {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    margin-bottom: 10px;
+  }
+  .roadmap-period {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .roadmap-title {
+    font-size: 17px;
+    font-weight: 650;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .roadmap-desc {
+    font-size: 14px;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+  }
+
+  /* Proof */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .proof-metric {
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+  }
+
+  /* CTA */
+  .cta-box {
+    background: var(--dark-surface);
+    color: var(--dark-foreground);
+    border-radius: 20px;
+    padding: clamp(28px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cta-box p {
+    color: var(--dark-muted);
+    max-width: 620px;
+    font-size: 16px;
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 650;
+    font-size: 15px;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--dark-foreground);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .shell { padding: 0; max-width: 100%; }
+    .section { break-inside: avoid; margin-bottom: 32px; }
+    .btn { border: 1px solid #000; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Максим Федоровский · TechoLaba</span>
+    </div>
+    <div class="meta-pills">
+      <span>Подготовлено: 11 декабря 2026</span>
+      <span>Актуально до: 25 декабря 2026</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" data-section-id="hero" data-section-label="Обложка и суть">
+      <div class="hero-client-tag">
+        <span>Для Руслан Юрьевич · Сеть ресторанов «МаМа МИА» (Тула)</span>
+      </div>
+      <h1>Учёт без бумажек для всех 5 ресторанов и фабрики-кухни за 3 недели</h1>
+      <p class="lead">Убираем ручную перебивку накладных и списаний в 1С. Шефы сдают данные фото и голосом в Telegram, ИИ распознаёт, а детерминированный код проверяет суммы и готовит выгрузку в 1С — без ошибок и лишнего штата.</p>
+      <div class="metrics-grid"><div class="metric-pill">
+                  <div class="metric-value">8 → 4</div>
+                  <div class="metric-label">бухгалтеров на всю сеть после внедрения</div>
+                </div><div class="metric-pill">
+                  <div class="metric-value">≥ 95%</div>
+                  <div class="metric-label">точность распознавания на реальных бланках</div>
+                </div><div class="metric-pill">
+                  <div class="metric-value">3 недели</div>
+                  <div class="metric-label">до запуска на всех точках и фабрике-кухне</div>
+                </div><div class="metric-pill">
+                  <div class="metric-value">152-ФЗ</div>
+                  <div class="metric-label">база и файлы на сервере в РФ</div>
+                </div></div>
+    </section>
+
+    <section class="section" data-section-id="pains" data-section-label="Где теряются деньги">
+      <div class="section-head">
+        <span class="eyebrow">Что услышали на созвоне</span>
+        <h2>Текущее ограничение и цена бездействия</h2>
+      </div>
+      <div class="pains-grid"><article class="card pain-card">
+              <div class="card-index">01</div>
+              <h3 class="card-title">Бумажки с кухонь съедают половину ФОТ бухгалтерии</h3>
+              <p class="card-body">Шеф-повара на 5 ресторанах и фабрике-кухне заполняют накладные и списания от руки. Восемь бухгалтеров тратят рабочий день на ручную перебивку в 1С и поиск расхождений.</p>
+              <blockquote class="pain-quote">«Сейчас 8 бухгалтеров — хочу оставить 4 и убрать ручную рутину без потери контроля.»</blockquote>
+              <div class="pain-impact">Потери: ~400–450 тыс. ₽ ФОТ ежемесячно</div>
+            </article><article class="card pain-card">
+              <div class="card-index">02</div>
+              <h3 class="card-title">Свой IT-специалист перегружен операционкой</h3>
+              <p class="card-body">Внутренний IT-специалист закрывает текущие задачи по r_keeper и 1С и не может выделить месяц на проектирование AI-контура. Нужна готовая сборка под ключ, которая аккуратно стыкуется с вашей 1С.</p>
+              
+              <div class="pain-impact">Потеря темпа: каждый месяц промедления стоит дороже проекта</div>
+            </article><article class="card pain-card">
+              <div class="card-index">03</div>
+              <h3 class="card-title">Риск ошибок при прямом доступе ИИ к 1С</h3>
+              <p class="card-body">Нейросеть нельзя пускать считать деньги и писать напрямую в боевую базу. Вся арифметика, сверка НДС и контроль скачков цен должны идти детерминированным кодом с выгрузкой в черновики 1С.</p>
+              
+              <div class="pain-impact">Стандарт безопасности: 80% код / 20% ИИ</div>
+            </article></div>
+    </section>
+
+    <section class="section" data-section-id="options" data-section-label="Варианты и стоимость">
+      <div class="section-head">
+        <span class="eyebrow">Конструкция предложения</span>
+        <h2>Выберите формат запуска</h2>
+      </div>
+      <div class="options-grid"><button type="button" class="card option-card"
+                 data-option-id="pilot"
+                 aria-pressed="false">
+              <div class="option-head">
+                <div>
+                  <div class="option-duration">2 недели</div>
+                  <h3 class="option-name">Пилот на 1–2 точки</h3>
+                </div>
+                
+              </div>
+              <div class="option-price">190 000 ₽</div>
+              <div class="option-subprice">Фиксированный платёж · без % от оборота</div>
+              <p class="option-note">Если нужно сначала доказать точность ≥95% на ваших реальных накладных до масштабирования.</p>
+              <ul class="deliverables"><li><span class="check-dot" aria-hidden="true"></span><span>Аудит 8 рабочих процессов бухгалтерии и замер времени «до»</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Бенчмарк vision-моделей на 20–30 реальных бланках «МаМа МИА»</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Telegram-бот для шефов 1–2 точек (фото накладных + голос)</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Кодовая сверка сумм, НДС и цен + выгрузка шаблона для 1С</span></li></ul>
+              <div class="option-select-hint">
+                <span class="select-radio" aria-hidden="true"></span>
+                <span class="select-label">Выбрать для расчёта ROI</span>
+              </div>
+            </button><button type="button" class="card option-card is-selected"
+                 data-option-id="turnkey"
+                 aria-pressed="true">
+              <div class="option-head">
+                <div>
+                  <div class="option-duration">3 недели</div>
+                  <h3 class="option-name">Под ключ на всю сеть</h3>
+                </div>
+                <span class="badge badge-accent">Рекомендуемый вариант</span>
+              </div>
+              <div class="option-price">350 000 ₽</div>
+              <div class="option-subprice">Фиксированный платёж · без % от оборота</div>
+              <p class="option-note">Фиксированная цена без процентов от экономии: 100% предоплата до старта, приёмка 3 функций по акту.</p>
+              <ul class="deliverables"><li><span class="check-dot" aria-hidden="true"></span><span>Разворот контура на РФ VPS (152-ФЗ) на все 5 ресторанов и фабрику-кухню</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Бот для шефов (фото + голосовые списания) с точностью распознавания ≥95%</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Кодовая проверка сумм, НДС, скачков цен + готовая выгрузка в вашу 1С / StoreHouse</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Параллельный прогон 5–7 дней и практическое обучение шефов и 4 ключевых бухгалтеров</span></li></ul>
+              <div class="option-select-hint">
+                <span class="select-radio" aria-hidden="true"></span>
+                <span class="select-label">Выбран для расчёта ROI</span>
+              </div>
+            </button><button type="button" class="card option-card"
+                 data-option-id="full-contour"
+                 aria-pressed="false">
+              <div class="option-head">
+                <div>
+                  <div class="option-duration">6 недель</div>
+                  <h3 class="option-name">Учёт + ИИ-диспетчер доставки</h3>
+                </div>
+                
+              </div>
+              <div class="option-price">600 000 ₽</div>
+              <div class="option-subprice">Фиксированный платёж · без % от оборота</div>
+              <p class="option-note">Два контура в одном плане: сначала закрываем бухгалтерию, затем подключаем r_keeper Delivery API.</p>
+              <ul class="deliverables"><li><span class="check-dot" aria-hidden="true"></span><span>Всё из варианта «Под ключ на всю сеть» (сдача за первые 3 недели)</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Интеграция с r_keeper Delivery API для статусов заказов и времени курьера</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Голосовой/чат ИИ-диспетчер на входящие вопросы «где мой заказ»</span></li><li><span class="check-dot" aria-hidden="true"></span><span>Единая панель мониторинга сбоев с уведомлениями в Telegram</span></li></ul>
+              <div class="option-select-hint">
+                <span class="select-radio" aria-hidden="true"></span>
+                <span class="select-label">Выбрать для расчёта ROI</span>
+              </div>
+            </button></div>
+    </section>
+
+    <section class="section" data-section-id="calculator" data-section-label="Калькулятор ROI">
+      <div class="section-head">
+        <span class="eyebrow">Экономика проекта</span>
+        <h2>Калькулятор экономии ФОТ и окупаемости</h2>
+        <p class="lead">Подставьте ваши фактические цифры по штату и среднему ФОТ бухгалтера — расчёт пересчитается под выбранный выше тариф.</p>
+      </div>
+      <div class="calc-shell">
+        <div class="card calc-controls">
+          <div class="calc-field">
+              <div class="calc-field-top">
+                <label for="calc-current_count">Бухгалтеров сейчас</label>
+                <output id="out-current_count" class="calc-output">8 чел.</output>
+              </div>
+              <input type="range"
+                     id="calc-current_count"
+                     data-calc-id="current_count"
+                     data-unit="чел."
+                     min="2" max="16" step="1" value="8">
+              <div class="field-help">Текущий штат на 5 ресторанов и фабрику-кухню</div>
+            </div><div class="calc-field">
+              <div class="calc-field-top">
+                <label for="calc-target_count">Бухгалтеров после внедрения</label>
+                <output id="out-target_count" class="calc-output">4 чел.</output>
+              </div>
+              <input type="range"
+                     id="calc-target_count"
+                     data-calc-id="target_count"
+                     data-unit="чел."
+                     min="1" max="12" step="1" value="4">
+              <div class="field-help">Ключевые сотрудники, которые контролируют готовые черновики в 1С</div>
+            </div><div class="calc-field">
+              <div class="calc-field-top">
+                <label for="calc-cost_per_unit">Средний ФОТ 1 бухгалтера (с налогами)</label>
+                <output id="out-cost_per_unit" class="calc-output">105 000 ₽</output>
+              </div>
+              <input type="range"
+                     id="calc-cost_per_unit"
+                     data-calc-id="cost_per_unit"
+                     data-unit="₽"
+                     min="50000" max="200000" step="5000" value="105000">
+              <div class="field-help">Оклад + налоги + рабочее место в месяц</div>
+            </div>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <div>
+            <div class="calc-selected-name">Выбран вариант: <strong id="roi-option-name">Под ключ на всю сеть</strong></div>
+            <div class="calc-big-kpi" id="roi-monthly">420 000 ₽</div>
+            <div class="calc-big-label">расчётный эффект в месяц</div>
+          </div>
+          <div class="calc-subgrid">
+            <div>
+              <div class="calc-sub-val" id="roi-annual">5 040 000 ₽</div>
+              <div class="calc-sub-lbl">эффект за 12 месяцев</div>
+            </div>
+            <div>
+              <div class="calc-sub-val" id="roi-payback">0.8 мес</div>
+              <div class="calc-sub-lbl">срок окупаемости</div>
+            </div>
+            <div>
+              <div class="calc-sub-val" id="roi-net-year">4 690 000 ₽</div>
+              <div class="calc-sub-lbl">чистая выгода за год</div>
+            </div>
+            <div>
+              <div class="calc-sub-val" id="roi-pct">1340%</div>
+              <div class="calc-sub-lbl">ROI первого года</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+        <section class="section" data-section-id="roadmap" data-section-label="План внедрения">
+          <div class="section-head">
+            <span class="eyebrow">Как идём к результату</span>
+            <h2>Пошаговый план без остановки бизнеса</h2>
+          </div>
+          <div class="roadmap-grid"><div class="roadmap-item">
+                  <div class="roadmap-step">01</div>
+                  <div class="roadmap-content">
+                    <div class="roadmap-period">Неделя 1</div>
+                    <h3 class="roadmap-title">Аудит, реальные бланки и РФ VPS</h3>
+                    <p class="roadmap-desc">30-минутный созвон с главбухом и вашим IT-специалистом. Снимаем замер «до», собираем 20–30 фото бумажек, справочник номенклатуры и поднимаем контур на РФ VPS.</p>
+                  </div>
+                </div><div class="roadmap-item">
+                  <div class="roadmap-step">02</div>
+                  <div class="roadmap-content">
+                    <div class="roadmap-period">Неделя 2</div>
+                    <h3 class="roadmap-title">Бот, кодовая сверка и стыковка с 1С</h3>
+                    <p class="roadmap-desc">Выбираем лучшую vision-модель на ваших документах, запускаем бота для шефов, детерминированную проверку сумм/НДС/цен и выгрузку черновиков в 1С вместе с вашим IT-специалистом.</p>
+                  </div>
+                </div><div class="roadmap-item">
+                  <div class="roadmap-step">03</div>
+                  <div class="roadmap-content">
+                    <div class="roadmap-period">Неделя 3</div>
+                    <h3 class="roadmap-title">Параллельный прогон и обучение</h3>
+                    <p class="roadmap-desc">5–7 дней система работает параллельно с текущим учётом. Доводим точность до ≥95%, обучаем шефов и 4 бухгалтеров, подписываем акт.</p>
+                  </div>
+                </div></div>
+        </section>
+    
+        <section class="section" data-section-id="proof" data-section-label="Кейсы и опыт">
+          <div class="section-head">
+            <span class="eyebrow">Опора на практику</span>
+            <h2>Почему этот контур сработает</h2>
+          </div>
+          <div class="proof-grid"><article class="card proof-card">
+                  <div class="proof-metric">160+ клиник</div>
+                  <h3 class="card-title">Живой учёт в CLEVER DENTAL</h3>
+                  <p class="card-body">Собственная производственно-торговая компания работает на системе ИИ-агентов: учёт без бухгалтера, сверка склада, банка и доставки — покажу живой экран на созвоне.</p>
+                </article><article class="card proof-card">
+                  <div class="proof-metric">10+ компаний</div>
+                  <h3 class="card-title">Обучение команд и топ-менеджмента</h3>
+                  <p class="card-body">За последние 3 месяца обучил больше 10 компаний (девелоперы, сети клиник) работать на агентных системах на их реальных процессах.</p>
+                </article><article class="card proof-card">
+                  <div class="proof-metric">3 функции</div>
+                  <h3 class="card-title">Прозрачная приёмка по акту</h3>
+                  <p class="card-body">Фиксируем в договоре 3 измеримых результата сдачи: точность ≥95% на ваших бланках, готовая выгрузка в 1С и обученная команда.</p>
+                </article></div>
+        </section>
+
+    <section class="section" data-section-id="cta" data-section-label="Следующий шаг">
+      <div class="cta-box">
+        <div>
+          <span class="eyebrow" style="color: var(--accent);">Следующий шаг</span>
+          <h2 style="margin-bottom: 10px;">Следующий шаг — 30-минутный созвон с главбухом и вашим IT-специалистом</h2>
+          <p>На созвоне посмотрим 10–15 реальных накладных и структуру 1С, зафиксируем точную смету и дату старта.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://t.me/fedorovsky1" target="_blank" rel="noopener noreferrer" data-cta="primary">Написать Максиму в Telegram</a>
+          <a class="btn btn-secondary" href="https://wa.me/" target="_blank" rel="noopener noreferrer" data-cta="secondary">Обсудить в WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Максим Федоровский · Сооснователь CLEVER DENTAL · внедрение ИИ-систем</div>
+    <div>Telegram @fedorovsky1</div>
+  </footer>
+</div>
+
+<script id="offer-config" type="application/json">{"slug": "mamamia-tula-2026-12", "clientName": "Руслан Юрьевич", "company": "Сеть ресторанов «МаМа МИА» (Тула)", "currency": "₽", "trackerUrl": "https://techolaba-offers.techolaba-brief-engine.workers.dev/t", "calcMode": "headcount_savings", "defaultOptionId": "turnkey", "options": [{"id": "pilot", "name": "Пилот на 1–2 точки", "price": 190000.0, "monthly_support": 0.0}, {"id": "turnkey", "name": "Под ключ на всю сеть", "price": 350000.0, "monthly_support": 0.0}, {"id": "full-contour", "name": "Учёт + ИИ-диспетчер доставки", "price": 600000.0, "monthly_support": 0.0}]}</script>
+<script>
+(() => {
+  const CFG = JSON.parse(document.getElementById("offer-config").textContent);
+  const WEEKS_PER_MONTH = 4.33;
+  let selectedOptionId = CFG.defaultOptionId;
+
+  function fmtMoney(val, currency) {
+    const n = Math.round(val);
+    const sign = n < 0 ? "−" : "";
+    const grouped = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return currency === "$" ? `${sign}$${grouped}` : `${sign}${grouped}\u00a0${currency}`;
+  }
+
+  function getOption(id) {
+    return CFG.options.find((o) => o.id === id) || CFG.options[0];
+  }
+
+  function readInputs() {
+    const vals = {};
+    document.querySelectorAll("input[data-calc-id]").forEach((el) => {
+      vals[el.dataset.calcId] = parseFloat(el.value);
+    });
+    return vals;
+  }
+
+  function computeMonthlyGain(mode, v) {
+    if (mode === "headcount_savings") {
+      return Math.max(0, (v.current_count || 0) - (v.target_count || 0)) * (v.cost_per_unit || 0);
+    }
+    if (mode === "revenue_lift") {
+      return (v.leads_per_month || 0) * (v.avg_check || 0) * ((v.lift_pct || 0) / 100);
+    }
+    return (v.team_size || 0) * (v.hours_per_week || 0) * WEEKS_PER_MONTH * (v.hourly_rate || 0);
+  }
+
+  function updateCalculator() {
+    const vals = readInputs();
+    const opt = getOption(selectedOptionId);
+    const monthly = computeMonthlyGain(CFG.calcMode, vals);
+    const sup = opt.monthly_support || 0;
+    const netMonthly = monthly - sup;
+    const annual = monthly * 12;
+    const totalCost = opt.price + sup * 12;
+    const netYear = annual - totalCost;
+    const payback = netMonthly > 0 && opt.price > 0 ? `${(opt.price / netMonthly).toFixed(1)} мес` : (opt.price === 0 ? "0 мес" : "—");
+    const roiPct = totalCost > 0 ? `${Math.round((netYear / totalCost) * 100)}%` : "—";
+
+    document.querySelectorAll("input[data-calc-id]").forEach((el) => {
+      const out = document.getElementById(`out-${el.dataset.calcId}`);
+      if (!out) return;
+      const unit = el.dataset.unit || "";
+      const num = parseFloat(el.value);
+      out.textContent = (unit === "₽" || unit === "$") ? fmtMoney(num, unit) : `${num} ${unit}`.trim();
+    });
+
+    document.getElementById("roi-option-name").textContent = opt.name;
+    document.getElementById("roi-monthly").textContent = fmtMoney(monthly, CFG.currency);
+    document.getElementById("roi-annual").textContent = fmtMoney(annual, CFG.currency);
+    document.getElementById("roi-payback").textContent = payback;
+    document.getElementById("roi-net-year").textContent = fmtMoney(netYear, CFG.currency);
+    document.getElementById("roi-pct").textContent = roiPct;
+  }
+
+  // Option selection
+  document.querySelectorAll(".option-card").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedOptionId = btn.dataset.optionId;
+      document.querySelectorAll(".option-card").forEach((card) => {
+        const active = card.dataset.optionId === selectedOptionId;
+        card.classList.toggle("is-selected", active);
+        card.setAttribute("aria-pressed", active ? "true" : "false");
+        const lbl = card.querySelector(".select-label");
+        if (lbl) lbl.textContent = active ? "Выбран для расчёта ROI" : "Выбрать для расчёта ROI";
+      });
+      updateCalculator();
+      emit("option_select", { option_id: selectedOptionId, option_name: getOption(selectedOptionId).name });
+    });
+  });
+
+  let calcDebounce = null;
+  document.querySelectorAll("input[data-calc-id]").forEach((el) => {
+    el.addEventListener("input", () => {
+      updateCalculator();
+      clearTimeout(calcDebounce);
+      calcDebounce = setTimeout(() => {
+        emit("calc_change", { option_id: selectedOptionId, inputs: readInputs() });
+      }, 900);
+    });
+  });
+
+  // ---------- SOTA Dwell & Engagement Tracker ----------
+  const SID = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
+  const IDLE_MS = 30000;
+  const activeStarts = new Map();
+  const totalsMs = new Map();
+  const sectionLabels = new Map();
+  let isIdle = false;
+  let idleTimer = null;
+
+  function sendBeaconPayload(payload) {
+    if (!CFG.trackerUrl) return;
+    const body = JSON.stringify({
+      slug: CFG.slug,
+      client: CFG.clientName,
+      company: CFG.company,
+      sid: SID,
+      ts: new Date().toISOString(),
+      ...payload,
+    });
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        navigator.sendBeacon(CFG.trackerUrl, blob);
+      } else {
+        fetch(CFG.trackerUrl, { method: "POST", body, keepalive: true, mode: "cors" }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function emit(event, extra = {}) {
+    sendBeaconPayload({ event, ...extra });
+  }
+
+  function pauseAll(now = performance.now()) {
+    for (const [id, start] of activeStarts.entries()) {
+      totalsMs.set(id, (totalsMs.get(id) || 0) + Math.max(0, now - start));
+    }
+    activeStarts.clear();
+  }
+
+  const visibleInBand = new Set();
+  function resumeVisible(now = performance.now()) {
+    if (document.visibilityState !== "visible" || isIdle) return;
+    for (const id of visibleInBand) {
+      if (!activeStarts.has(id)) activeStarts.set(id, now);
+    }
+  }
+
+  function resetIdle() {
+    const wasIdle = isIdle;
+    isIdle = false;
+    if (wasIdle) resumeVisible();
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      isIdle = true;
+      pauseAll();
+    }, IDLE_MS);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    const now = performance.now();
+    for (const entry of entries) {
+      const id = entry.target.dataset.sectionId;
+      if (!id) continue;
+      if (entry.isIntersecting) {
+        visibleInBand.add(id);
+        if (document.visibilityState === "visible" && !isIdle && !activeStarts.has(id)) {
+          activeStarts.set(id, now);
+        }
+      } else {
+        visibleInBand.delete(id);
+        if (activeStarts.has(id)) {
+          totalsMs.set(id, (totalsMs.get(id) || 0) + Math.max(0, now - activeStarts.get(id)));
+          activeStarts.delete(id);
+        }
+      }
+    }
+  }, { rootMargin: "-30% 0px -30% 0px", threshold: 0 });
+
+  document.querySelectorAll("section[data-section-id]").forEach((sec) => {
+    sectionLabels.set(sec.dataset.sectionId, sec.dataset.sectionLabel || sec.dataset.sectionId);
+    io.observe(sec);
+  });
+
+  ["scroll", "pointerdown", "keydown", "touchstart"].forEach((ev) => {
+    window.addEventListener(ev, resetIdle, { passive: true });
+  });
+  resetIdle();
+
+  function flushDwell(reason) {
+    pauseAll();
+    const sections = {};
+    let totalSec = 0;
+    for (const [id, ms] of totalsMs.entries()) {
+      const sec = Math.round(ms / 100) / 10;
+      if (sec >= 0.5) {
+        sections[sectionLabels.get(id) || id] = sec;
+        totalSec += sec;
+      }
+    }
+    if (Object.keys(sections).length > 0) {
+      emit("dwell", {
+        reason,
+        total_seconds: Math.round(totalSec * 10) / 10,
+        sections,
+        option_id: selectedOptionId,
+        option_name: getOption(selectedOptionId).name,
+        inputs: readInputs(),
+      });
+      totalsMs.clear();
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      flushDwell("visibility_hidden");
+    } else {
+      resetIdle();
+      resumeVisible();
+    }
+  });
+  window.addEventListener("pagehide", () => flushDwell("pagehide"));
+
+  document.querySelectorAll("[data-cta]").forEach((el) => {
+    el.addEventListener("click", () => {
+      emit("cta_click", {
+        cta: el.dataset.cta,
+        label: el.textContent.trim(),
+        option_id: selectedOptionId,
+        option_name: getOption(selectedOptionId).name,
+        inputs: readInputs(),
+      });
+    });
+  });
+
+  // Initial open beacon
+  emit("open", {
+    viewport: `${window.innerWidth}x${window.innerHeight}`,
+    referrer: document.referrer || "",
+  });
+  updateCalculator();
+})();
+</script>
+</body>
+</html>
